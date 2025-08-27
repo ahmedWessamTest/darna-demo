@@ -1,0 +1,26 @@
+.project::ng-deep h2 span,
+p div,
+.project::ng-deep h3 span,
+p div,
+.project::ng-deep h4 span,
+p div,
+.project::ng-deep h5 span,
+p div,
+.project::ng-deep h6 span,
+p div {
+  color: #344b70 !important;
+  font-weight: 900 !important;
+  font-size: 20px !important;
+  font-family: "Lalezar", sans-serif !important;
+}
+
+.project ::ng-deep ul {
+  list-style-type: disc;
+}
+
+.project ::ng-deep ol {
+  list-style-type: decimal;
+}
+.project ::ng-deep ul {
+  padding: 0 20px;
+}

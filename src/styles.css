@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@import "./styles/fonts.css";
+@theme {
+  --color-primary: #344b70;
+  --color-alternative: #838383;
+  --color-secondary: #ebe28a;
+
+  --text-title-size: calc(2.1875rem * 1); /* 35px */
+  --text-subtitle-size: calc(1.4375rem * 1); /* 23px */
+  --text-description-size: calc(1.125rem * 1); /* 18px */
+  --text-price-size: calc(1.4375rem * 1); /* 23px */
+  --text-start-size: calc(1.875rem * 1); /* 30px */
+}
+
+@layer utilities {
+  @media (min-width: 1278px) and (max-width: 1440px) {
+    .container {
+      width: 95%;
+    }
+  }
+
+  @media (max-width: 660px) {
+    .container {
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+  }
+  body {
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  @media (min-width: 1530px) {
+    .container {
+      width: 88rem !important;
+      padding-left: 4rem;
+      padding-right: 4rem;
+    }
+  }
+}
+
+.direction-aware-rotate {
+  @apply ltr:rotate-180 rtl:rotate-0;
+}
+
+@layer base {
+  :root {
+    font-size: 16px;
+  }
+
+  @media (max-width: 499px) {
+    :root {
+      font-size: 13px;
+    }
+  }
+}
+
+/* Global styles */
+html,
+body {
+  font-family: "Poppins", sans-serif;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+div,
+a,
+button,
+label {
+  /* text-transform: capitalize; */
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Outfit", sans-serif;
+  font-weight: 600;
+}
+
+/* Global Rich Text Content Constraints - Prevents overflow from WYSIWYG editors */
+.rich-text-content {
+  /* Prevent content from overflowing container */
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+
+  /* Ensure container stays within bounds */
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Handle images in rich text content */
+.rich-text-content img {
+  max-width: 100% !important;
+  height: auto !important;
+  display: block;
+  margin: 1rem auto;
+}
+
+/* Handle tables in rich text content */
+.rich-text-content table {
+  width: 100% !important;
+  max-width: 100% !important;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.rich-text-content table td,
+.rich-text-content table th {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  padding: 0.5rem;
+  border: 1px solid #e5e7eb;
+}
+
+/* Handle long URLs and links */
+.rich-text-content a {
+  word-break: break-all;
+  overflow-wrap: break-word;
+}
+
+/* Handle preformatted text */
+.rich-text-content pre {
+  white-space: pre-wrap !important;
+  word-wrap: break-word;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* Handle inline elements with fixed widths */
+.rich-text-content * {
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+/* Remove any inline width styles that might cause overflow */
+.rich-text-content [style*="width"] {
+  width: auto !important;
+  max-width: 100% !important;
+}
+
+/* Handle lists properly */
+.rich-text-content ul,
+.rich-text-content ol {
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+
+/* Handle blockquotes */
+.rich-text-content blockquote {
+  border-left: 4px solid #e5e7eb;
+  padding-left: 1rem;
+  margin: 1rem 0;
+  font-style: italic;
+}

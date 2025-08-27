@@ -1,0 +1,74 @@
+<div class="careers-hero-container pt-20">
+  <!-- Search Section -->
+  <div class="search-section">
+    <div class="">
+      <input
+        type="text"
+        placeholder="{{ 'Search' | translate }}"
+        class="search-input w-full"
+        [value]="searchTerm()"
+        (input)="onSearchChange($event)"
+      />
+    </div>
+  </div>
+
+  <!-- Table Headers -->
+  <div class="table-headers hidden md:block w-full">
+    <div class="header-row">
+      <div class="header-cell job-info text-center!">
+        {{ "Job-Title" | translate }}
+      </div>
+      <div class="header-cell text-center!">
+        {{ "Workplace-Location" | translate }}
+      </div>
+      <div class="header-cell text-center!">{{ "Department" | translate }}</div>
+      <div class="header-cell text-center!">{{ "Work_Type" | translate }}</div>
+    </div>
+  </div>
+  @if (isLoading) {
+  <!-- Skeleton Loader -->
+  <div class="jobs-container">
+    <div class="no-jobs">
+      <div
+        class="w-full h-[100px] bg-gray-200 animate-pulse rounded-lg mb-4"
+      ></div>
+      <div
+        class="w-full h-[100px] bg-gray-200 animate-pulse rounded-lg mb-4"
+      ></div>
+    </div>
+  </div>
+  } @else if (filteredJobs().length > 0) {
+  <!-- Job Cards -->
+  <div class="jobs-container">
+    @for (job of filteredJobs(); track job.id) {
+    <a
+      class="job-card"
+      [routerLink]="['/', currentLang | async, 'careers', job.id]"
+    >
+      <div class="job-info-cell text-center!">
+        <h3 class="job-title font-semibold">{{ job.title }}</h3>
+
+        <p class="publish-date font-light">
+          {{ "careers.publishDate" | translate }} :
+          {{ job.career_date | date : "dd MMMM yyyy" }}
+        </p>
+      </div>
+      <div class="job-cell location justify-center">
+        <span class="cell-value">{{ job.location }}</span>
+      </div>
+      <div class="job-cell department justify-evenly">
+        <span class="cell-value">{{ job.category_name }}</span>
+      </div>
+      <div class="job-cell work-type justify-evenly">
+        <span class="cell-value">{{ job.type }}</span>
+      </div>
+    </a>
+    }
+  </div>
+  } @else {
+  <!-- No Results -->
+  <div class="no-jobs text-center">
+    <p>{{ "No-jobs-found" | translate }}</p>
+  </div>
+  }
+</div>

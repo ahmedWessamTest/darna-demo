@@ -1,0 +1,65 @@
+@defer (on timer(5000)) {
+<app-hero [sliderContent]="sliders()" />
+} @placeholder {
+<app-hero-skeleton />
+}
+
+<app-about-us-preview [aboutHome]="aboutHome()" />
+
+@defer (on idle) {
+<app-counter [counter]="counter()" />
+} @placeholder {
+<app-card-skeleton [numberOfCard]="5" />
+}
+<!-- Why us -->
+@defer (on idle) {
+<app-why-us [features]="features()" />
+} @placeholder {
+<app-card-skeleton [numberOfCard]="5" />
+}
+<!-- partners-slider -->
+@defer (on idle) {
+<!-- need skeleton -->
+<app-main-partners-slider [partners]="clients()" />
+} @placeholder {
+<section class="contact-section">
+  <div class="container mx-auto">
+    <section class="py-8">
+      <div class="grid grid-cols-8 gap-6 p-6">
+        @for (item of [1,2,3,4,5,6,7,8]; track $index) {
+        <div>
+          <!-- Service Icon Skeleton -->
+          <div
+            class="h-[80px] w-[80px] rounded-full bg-gray-200 mx-auto mb-4"
+          ></div>
+        </div>
+        }
+      </div>
+    </section>
+  </div>
+</section>
+}
+
+<!-- Projects -->
+@defer (on idle) {
+<app-projects [projects]="projects()" />
+} @placeholder {
+<app-projects-skeleton />
+}
+
+<!-- Testimonials -->
+@defer (on idle) {
+<!-- need skeleton -->
+<app-testimonials [testimonials]="testimonials()" />
+} @placeholder {
+<app-card-skeleton [numberOfCard]="5" />
+}
+
+<!-- Blogs -->
+<app-blogs [blogs]="blogs()" />
+
+@defer (on idle) {
+<app-contact-form />
+} @placeholder {
+<app-contact-us-skeleton />
+}

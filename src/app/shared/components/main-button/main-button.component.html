@@ -1,0 +1,14 @@
+<a
+  [routerLink]="['', currentLang | async, href]"
+  [class]="class"
+  [target]="target"
+  class="flex items-center gap-2 w-fit text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200"
+>
+  {{ title }}
+
+  @if (isRTL | async) {
+  <i class="fa-solid fa-arrow-left"></i>
+  } @else {
+  <i class="fa-solid fa-arrow-right"></i>
+  }
+</a>

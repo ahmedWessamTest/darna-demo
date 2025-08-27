@@ -1,0 +1,36 @@
+inner-banner {
+  position: relative;
+  background-position: center center;
+  background-size: cover;
+}
+.inner-banner::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: #000000;
+  opacity: 0.5;
+}
+.inner-banner .inner-title {
+  padding-top: 150px;
+  padding-bottom: 150px;
+}
+.inner-banner .inner-title h3 {
+  font-size: 35px;
+  color: #ffffff;
+  font-weight: 500;
+  position: relative;
+}
+
+.inner-banner .inner-title ul li {
+  font-size: 18px;
+}
+.inner-banner .inner-title ul li:last-child {
+  margin-right: 0;
+}
+.inner-banner .inner-title ul li:last-child::before {
+  display: none;
+}

@@ -1,0 +1,331 @@
+<!-- Start Navbar Area -->
+@defer (on idle) {
+<div class="navbar-area fixed top-0 left-0 right-0 z-50 mb-7 xl:mb-0">
+  <!-- Menu For Mobile Device -->
+  <div class="mobile-nav xl:hidden">
+    <!-- Mobile offcanvas menu -->
+    <div
+      class="fixed inset-0 z-50 overflow-hidden transition-all duration-300 ease-in-out"
+      [class.pointer-events-none]="!isMobileMenuOpen()"
+      [class.pointer-events-auto]="isMobileMenuOpen()"
+    >
+      <!-- Backdrop -->
+      <div
+        class="absolute inset-0 bg-black transition-opacity duration-300 ease-in-out"
+        [class.opacity-0]="!isMobileMenuOpen()"
+        [class.opacity-50]="isMobileMenuOpen()"
+        (click)="closeMobileMenu()"
+      ></div>
+
+      <!-- Slide-out panel -->
+      <div
+        class="relative flex h-full w-full max-w-sm flex-col overflow-y-auto bg-white shadow-xl transition-transform duration-300 ease-in-out"
+        [class]="isRtl() ? 'ml-auto' : 'mr-auto'"
+        [class.translate-x-full]="!isMobileMenuOpen() && isRtl()"
+        [class.-translate-x-full]="!isMobileMenuOpen() && !isRtl()"
+        [class.translate-x-0]="isMobileMenuOpen()"
+      >
+        <!-- Mobile menu header -->
+        <div class="flex items-center justify-between px-4 py-4 border-b">
+          <p class="text-lg font-semibold text-gray-900">Menu</p>
+          <button
+            class="p-2 rounded-md text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            (click)="closeMobileMenu()"
+            aria-label="Close menu"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile menu content -->
+        <div class="flex-1 px-4 py-6">
+          <nav class="space-y-1">
+            <!-- Home -->
+            <div class="mobile-menu-item">
+              <a
+                class="relative flex w-full items-center justify-between px-3 py-2 text-base font-medium text-gray-900 rounded-md hover:bg-gray-50"
+                [routerLink]="['/', currentLang | async]"
+                [routerLinkActive]="['text-primary']"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="closeMobileMenu()"
+              >
+                <span>{{ "navbar.home" | translate }}</span>
+              </a>
+              @for (link of links; track $index) {
+              <a
+                class="relative flex w-full items-center justify-between px-3 py-2 text-base font-medium text-gray-900 rounded-md hover:bg-gray-50"
+                [routerLink]="['/', currentLang | async, link]"
+                [routerLinkActive]="['text-primary']"
+                (click)="closeMobileMenu()"
+              >
+                <span>{{ "navbar." + link | translate }}</span>
+              </a>
+              }
+            </div>
+          </nav>
+
+          <!-- Mobile menu footer -->
+          <div class="mt-8 pt-6 border-t border-gray-200">
+            <div class="space-y-4">
+              <!-- Language selector -->
+              <div class="relative">
+                <label for="language-select" class="sr-only"
+                  >Select language</label
+                >
+
+                <select
+                  id="language-select"
+                  class="w-full appearance-none bg-gray-50 border border-gray-300 rounded-md px-3 py-2 pr-8 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  [value]="currentLang | async"
+                  (change)="changeLang($any($event.target).value)"
+                  (click)="closeMobileMenu()"
+                >
+                  <option value="en">English</option>
+                  <option value="ar">العربيّة</option>
+                </select>
+                <div
+                  class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none"
+                >
+                  <svg
+                    class="w-4 h-4 text-gray-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M19 9l-7 7-7-7"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu For Desktop Device -->
+  <div
+    class="main-nav transition-all duration-300 ease-in-out"
+    [ngClass]="{
+      'bg-transparent': !isScrolled(),
+      'bg-white shadow-lg backdrop-blur-sm': isScrolled()
+    }"
+  >
+    <div class="container mx-auto px-4">
+      <nav class="flex items-center justify-between py-4">
+        <!-- Logo -->
+        <a class="flex items-center flex-shrink-0" routerLink="/">
+          <img
+            [ngSrc]="!isScrolled() ? '/img/logo/1.webp' : '/img/logo/3.webp'"
+            width="160"
+            height="65"
+            placeholder="blur"
+            priority
+            alt="Darna Logo"
+          />
+        </a>
+
+        <!-- Navbar Links -->
+        <div class="hidden xl:flex items-center justify-center flex-1">
+          <ul class="flex items-center space-x-8">
+            <li class="relative group">
+              <a
+                class="flex items-center px-3 py-2 font-medium transition-colors duration-200"
+                [class]="
+                  isScrolled()
+                    ? 'text-alternative hover:text-primary'
+                    : 'text-white hover:text-gray-200'
+                "
+                [routerLink]="['/', currentLang | async]"
+                [routerLinkActive]="['text-primary']"
+                [routerLinkActiveOptions]="{ exact: true }"
+              >
+                {{ "navbar.home" | translate }}
+              </a>
+            </li>
+
+            @for (link of links; track $index) {
+            <li class="relative group">
+              <a
+                class="flex items-center px-3 py-2 font-medium transition-colors duration-200"
+                [class]="
+                  isScrolled()
+                    ? 'text-alternative hover:text-primary'
+                    : 'text-white hover:text-gray-200'
+                "
+                [routerLink]="['/', currentLang | async, link]"
+                [routerLinkActive]="['text-primary']"
+                [routerLinkActiveOptions]="{ exact: true }"
+              >
+                {{ "navbar." + link | translate }}
+              </a>
+            </li>
+            }
+          </ul>
+        </div>
+
+        <!-- Right Side Actions -->
+        <div class="hidden xl:flex items-center space-x-4">
+          <div class="relative">
+            <label for="language-select-desktop" class="sr-only"
+              >Select language</label
+            >
+
+            <select
+              [ngClass]="{
+                'bg-alternative text-white': !isScrolled(),
+                'bg-white text-primary': isScrolled()
+              }"
+              id="language-select-desktop"
+              class="appearance-none border border-gray-300 rounded px-3 py-1 pr-8 text-sm focus:outline-none focus:border-gray-500"
+              [value]="currentLang | async"
+              (change)="changeLang($any($event.target).value)"
+            >
+              <option value="en">English</option>
+              <option value="ar">العربيّة</option>
+            </select>
+            <div
+              class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none"
+            >
+              <svg
+                class="w-4 h-4 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"
+                ></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile menu toggle button (visible only on mobile) -->
+        <button
+          class="xl:hidden p-2 rounded-md focus:outline-none flex-shrink-0 w-10 h-10 flex items-center justify-center transition-colors duration-200"
+          [class]="
+            isScrolled()
+              ? 'text-alternative hover:text-primary'
+              : 'text-white hover:text-gray-200'
+          "
+          (click)="toggleMobileMenu()"
+          [attr.aria-expanded]="isMobileMenuOpen()"
+          aria-label="Toggle navigation menu"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              *ngIf="!isMobileMenuOpen()"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            ></path>
+            <path
+              *ngIf="isMobileMenuOpen()"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </div>
+</div>
+} @placeholder {
+<nav
+  class="fixed top-0 right-0 left-0 z-50 pt-[22px] pb-6"
+  role="navigation"
+  aria-label="Main navigation"
+>
+  <div class="container mx-auto">
+    <div class="flex items-center justify-between">
+      <!-- Logo with actual home link (hybrid approach) -->
+      <a
+        [href]="'/' + (currentLang | async) + '/'"
+        [routerLink]="['/', currentLang | async, '']"
+        class="flex items-center"
+        aria-label="Home"
+      >
+        <div
+          class="w-[56px] h-[40px] bg-gray-200 animate-pulse rounded flex items-center justify-center"
+        >
+          <span class="sr-only">Darna Logo</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Skeleton with actual links (hybrid approach) -->
+      <div class="hidden xl:flex flex-grow justify-center space-x-8">
+        <a
+          [href]="'/' + (currentLang | async) + '/'"
+          [routerLink]="['/', currentLang | async, '']"
+          class="block py-2 px-3"
+        >
+          <div
+            class="w-20 h-6 bg-gray-200 animate-pulse rounded flex items-center justify-center"
+          >
+            <span class="sr-only">Home</span>
+          </div>
+        </a>
+        @for (link of links; track $index) {
+        <a
+          [href]="'/' + (currentLang | async) + '/' + link"
+          [routerLink]="['/', currentLang | async, link]"
+          class="block py-2 px-3"
+        >
+          <div
+            class="w-20 h-6 bg-gray-200 animate-pulse rounded flex items-center justify-center"
+          >
+            <span class="sr-only">{{ "navbar." + link | translate }}</span>
+          </div>
+        </a>
+        }
+      </div>
+
+      <!-- Language Selector -->
+      <select
+        [ngClass]="{
+          'bg-alternative text-white': !isScrolled(),
+          'bg-white text-primary': isScrolled()
+        }"
+        id="language-select-desktop"
+        class="appearance-none border border-gray-300 rounded px-3 py-1 pr-8 text-sm focus:outline-none focus:border-gray-500"
+        [value]="currentLang | async"
+        (change)="changeLang($any($event.target).value)"
+        aria-label="Select language"
+      >
+        <option value="en">English</option>
+        <option value="ar">العربيّة</option>
+      </select>
+    </div>
+  </div>
+</nav>
+}
+<!-- End Navbar Area -->

@@ -1,0 +1,229 @@
+/* Navbar Sticky Behavior */
+.navbar-area {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-nav {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(0);
+}
+
+/* Transparent navbar (at top of page) */
+.main-nav.bg-transparent {
+  background-color: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* Scrolled navbar (white background) */
+.main-nav.bg-white {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Fixed navbar positioning */
+.main-nav.fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  animation: slideDown 0.3s ease-out;
+}
+
+/* Sticky Navbar Animation */
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Enhanced text transitions for navbar links */
+.main-nav a {
+  transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Logo transition */
+.main-nav img {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Language selector enhancements */
+.main-nav select {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Mobile toggle button transition */
+.main-nav button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Mobile Offcanvas Fixes */
+.mobile-nav {
+  /* Ensure mobile nav has highest z-index to prevent conflicts */
+  z-index: 9999;
+}
+
+/* Fix initial state flickering for mobile offcanvas */
+.mobile-offcanvas-panel {
+  /* Prevent initial visibility of transform animations */
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-offcanvas-panel.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* RTL Support for offcanvas */
+.mobile-offcanvas-panel.rtl {
+  transform: translateX(100%);
+}
+
+.mobile-offcanvas-panel.rtl.active {
+  transform: translateX(0);
+}
+
+.mobile-offcanvas-panel.ltr {
+  transform: translateX(-100%);
+}
+
+.mobile-offcanvas-panel.ltr.active {
+  transform: translateX(0);
+}
+
+/* Backdrop Animation */
+.mobile-backdrop {
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(4px);
+}
+
+/* Enhanced Mobile Menu Animations */
+.mobile-menu-content {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Desktop Navigation Links */
+li a {
+  font-weight: 400;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+li a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #344b70, #344b70);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(-50%);
+}
+
+li a:hover::after,
+li a.text-primary::after {
+  width: 80%;
+}
+
+/* White underline for transparent navbar state */
+.main-nav.bg-transparent li a::after {
+  background: linear-gradient(90deg, #ffffff, #ffffff);
+}
+
+/* Primary color underline for scrolled navbar state */
+.main-nav.bg-white li a::after {
+  background: linear-gradient(90deg, #344b70, #344b70);
+}
+
+a span {
+  font-weight: 700;
+}
+
+/* Mobile Menu Items Enhanced */
+.mobile-menu-item a {
+  transition: all 0.2s ease;
+  border-radius: 8px;
+}
+
+.mobile-menu-item a:hover {
+  background-color: rgba(59, 130, 246, 0.1);
+  transform: translateX(4px);
+}
+
+/* Language Selector Enhancements */
+select {
+  transition: all 0.2s ease;
+}
+
+select:focus {
+  transform: scale(1.02);
+}
+
+/* Mobile Toggle Button Animation */
+.mobile-toggle-btn {
+  transition: transform 0.2s ease;
+}
+
+.mobile-toggle-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Smooth scroll behavior for page when navbar becomes fixed */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Compensation for fixed navbar height */
+.navbar-spacer {
+  height: 0;
+  transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar-spacer.active {
+  height: 80px; /* Adjust based on your navbar height */
+}
+
+/* Responsive adjustments */
+@media (max-width: 1279px) {
+  .main-nav.bg-white {
+    background-color: rgba(255, 255, 255, 0.98);
+  }
+}
+
+/* Additional enhancements for better visibility */
+@media (max-width: 1279px) {
+  .main-nav.bg-transparent {
+    background-color: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(5px);
+  }
+}
+
+/* Ensure navbar is always visible on mobile */
+@media (max-width: 768px) {
+  .main-nav.bg-transparent {
+    background-color: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+  }
+}

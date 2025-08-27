@@ -1,0 +1,13 @@
+<app-banner
+  [path]="'navbar.media-center' | translate"
+  [image]="bannerData()!.main_image"
+  [altImage]="bannerData()!.alt_image"
+></app-banner>
+
+<app-preview-latest-blog
+  [blogsData]="blogsData()"
+  [currentPage]="currentPage()"
+  [isLoading]="isLoading()"
+  (pageChanged)="onPageChange($event)"
+>
+</app-preview-latest-blog>

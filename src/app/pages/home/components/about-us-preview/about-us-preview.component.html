@@ -1,0 +1,48 @@
+@if (aboutHome.main_image && aboutHome.main_title && aboutHome.main_text) {
+<div class="pb-16 pt-[100px]">
+  <div class="container mx-auto">
+    <div class="grid grid-cols-12 gap-10 items-center">
+      <div class="col-span-12 lg:col-span-6">
+        <div class="mb-8 lg:mb-0">
+          <div class="aspect-[3/2]">
+            <img
+              loading="eager"
+              [src]="baseImageUrl + aboutHome.main_image"
+              [alt]="aboutHome.alt_image"
+              aria-label="About Us"
+              class="w-full h-auto"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="col-span-12 lg:col-span-6 max-h-[500px] overflow-y-auto overflow-x-hidden"
+      >
+        <div class="mb-8">
+          <h2
+            class="text-title-size lg:text-4xl font-bold text-primary mb-6 leading-tight"
+          >
+            {{ aboutHome.main_title }}
+          </h2>
+          <div
+            [innerHTML]="aboutHome.main_text | safeHtml"
+            class="text-alternative text-lg leading-relaxed text-justify"
+          ></div>
+        </div>
+        <div>
+          <app-main-button
+            class="bg-primary"
+            [target]="'_self'"
+            [title]="'know-more' | translate"
+            [href]="'about-us'"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+} @else {
+<app-project-area-skeleton />
+}

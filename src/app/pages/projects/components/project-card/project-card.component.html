@@ -1,0 +1,39 @@
+<ng-content></ng-content>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+  @for(project of projectList; track project.id) { @if (projectList.length > 0)
+  {
+  <div class="property-card text-[#676767] bg-white">
+    <div class="property-card-img">
+      <a [routerLink]="['/', currentLanguage, 'projects', project.id]">
+        <img
+          width="700"
+          height="400"
+          [ngSrc]="imageUrl + project.main_image"
+          [alt]="project.alt_main_image"
+          placeholder="blur"
+          priority
+          class="rounded-tr-lg rounded-tl-lg w-full h-full"
+        />
+      </a>
+    </div>
+    <div
+      class="content py-3 shadow-lg px-[30px] pt-[30px] pb-[20px] rounded-br-lg rounded-bl-lg"
+    >
+      <a
+        [routerLink]="['/', currentLanguage, 'projects', project.id]"
+        class="text-primary text-[20px] font-bold py-2 block"
+      >
+        {{ project.project_name }}
+      </a>
+      <p [title]="project.small_text" class="line-clamp-3 text-justify">
+        {{ project.small_text }}
+      </p>
+    </div>
+  </div>
+
+  } @else {
+  <app-card-skeleton [numberOfCard]="projectList.length" />
+  } } @empty {
+  <app-card-skeleton [numberOfCard]="projectList.length" />
+  }
+</div>

@@ -1,0 +1,29 @@
+<app-navbar></app-navbar>
+
+<ngx-spinner
+  bdColor="rgba(0,0,0,0.8)"
+  size="medium"
+  color="#fff"
+  type="square-jelly-box"
+  [fullScreen]="true"
+>
+</ngx-spinner>
+<app-main-layout></app-main-layout>
+<app-footer></app-footer>
+
+<!-- create heere floating whatsapp  button to call +215-231-7657 -->
+<div class="fixed bottom-4 left-4 z-50">
+  <a
+    [href]="
+      'https://api.whatsapp.com/send?phone=2' + contactUsData().whatsapp_phone
+    "
+    target="_blank"
+    class="bg-green-500 text-white rounded-full flex items-center justify-center p-4"
+  >
+    <img
+      class="w-[40px] h-[40px]"
+      src="https://fpico.org/images/WhatsApp_icon_Floating_icon.png"
+      alt="Whatsapp connect"
+    />
+  </a>
+</div>

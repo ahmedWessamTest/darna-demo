@@ -1,0 +1,101 @@
+<app-banner
+  [path]="'navbar.careers' | translate"
+  [image]="bannerData()!.main_image"
+  [altImage]="bannerData()!.alt_image"
+></app-banner>
+
+<div class="pt-24 pb-16 bg-[#fff]">
+  <div class="container mx-auto my-10">
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+      @if (careerData()!.title) {
+      <div class="p-8 bg-[#f7f7f7] rounded-lg shadow">
+        <!-- Job Title -->
+        <h2 class="text-xl font-bold mb-4 text-primary">
+          {{ careerData()!.title }}
+        </h2>
+
+        <!-- Job Details -->
+        <div class="mb-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white p-3 rounded-lg">
+            <span class="text-sm text-gray-600">
+              {{ "Work_Type" | translate }}
+            </span>
+            <p class="font-semibold text-primary">{{ careerData()!.type }}</p>
+          </div>
+          <div class="bg-white p-3 rounded-lg">
+            <span class="text-sm text-gray-600">
+              {{ "Workplace-Location" | translate }}
+            </span>
+            <p class="font-semibold text-primary">
+              {{ careerData()!.location }}
+            </p>
+          </div>
+          <div class="bg-white p-3 rounded-lg">
+            <span class="text-sm text-gray-600">
+              {{ "Department" | translate }}
+            </span>
+            <p class="font-semibold text-primary">
+              {{ careerData()!.category_name }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Job Description -->
+        <div
+          [innerHTML]="careerData()!.description | safeHtml"
+          class="mb-6 prose prose-sm max-w-none rich-text-content"
+        ></div>
+
+        <!-- Requirements Section -->
+        @if (careerData()!.title_requirements &&
+        careerData()!.description_requirements) {
+        <h3 class="text-lg font-semibold mb-2 text-primary">
+          {{ careerData()!.title_requirements }}
+        </h3>
+        <div
+          [innerHTML]="careerData()!.description_requirements | safeHtml"
+          class="mb-6 prose prose-sm max-w-none rich-text-content"
+        ></div>
+        }
+
+        <!-- Responsibilities Section -->
+        @if (careerData()!.title_responsibilities &&
+        careerData()!.description_responsibilities) {
+        <h3 class="text-lg font-semibold mb-2 text-primary">
+          {{ careerData()!.title_responsibilities }}
+        </h3>
+        <div
+          [innerHTML]="careerData()!.description_responsibilities | safeHtml"
+          class="mb-6 prose prose-sm max-w-none rich-text-content"
+        ></div>
+        }
+
+        <!-- Skills Section -->
+        @if (careerData()!.title_skills && careerData()!.description_skills) {
+        <h3 class="text-lg font-semibold mb-2 text-primary">
+          {{ careerData()!.title_skills }}
+        </h3>
+        <div
+          [innerHTML]="careerData()!.description_skills | safeHtml"
+          class="prose prose-sm max-w-none rich-text-content"
+        ></div>
+        }
+      </div>
+      } @else {
+      <div class="p-8 bg-[#f7f7f7] rounded-lg shadow">
+        <div
+          class="w-full h-[800px] bg-gray-200 animate-pulse rounded-lg mb-4"
+        ></div>
+      </div>
+      }
+
+      <div class="xl:sticky xl:top-24 xl:self-start space-y-6">
+        @defer (on idle) {
+        <app-career-form></app-career-form>
+        } @placeholder {
+        <app-contact-us-skeleton />
+        }
+      </div>
+    </div>
+  </div>
+</div>

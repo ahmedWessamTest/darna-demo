@@ -1,0 +1,33 @@
+@if (counter.length > 0) {
+<div class="container mx-auto">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    @for (counter of counter; track counter.id) {
+    <div class="wrapper flex flex-col items-center justify-center">
+      <div class="h-16 w-16">
+        <img
+          [src]="imageUrl + counter.main_image"
+          [alt]="counter.alt_image"
+          width="64"
+          loading="lazy"
+          height="64"
+          class="h-full w-full rounded-full object-cover"
+        />
+      </div>
+      <div>
+        <h3 class="mb-2 text-center">
+          {{ counter.counter_title }}
+        </h3>
+        <div class="flex items-baseline justify-center">
+          <span class="text-xl font-bold text-primary">
+            @if (counter.id == 6 || counter.id == 3 || counter.id == 4) {
+            {{ "+" + counter.counter_number }} } @else {
+            {{ counter.counter_number }}
+            }
+          </span>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+}

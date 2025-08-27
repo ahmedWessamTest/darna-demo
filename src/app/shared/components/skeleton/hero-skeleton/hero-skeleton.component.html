@@ -1,0 +1,46 @@
+<!-- Hero Slider -->
+<div
+  class="relative w-full h-screen flex justify-center items-center overflow-hidden"
+>
+  <!-- Image element instead of background image -->
+  <img
+    [ngSrc]="'img/home/hero/1.webp'"
+    alt="Hero background"
+    width="1920"
+    height="1080"
+    placeholder="blur"
+    priority
+    class="absolute inset-0 w-full h-full object-cover"
+  />
+
+  <!-- Dark overlay -->
+  <div class="absolute inset-0 bg-black opacity-70"></div>
+
+  <!-- Content -->
+  <div class="container mx-auto relative z-10">
+    <div class="flex justify-center items-center">
+      <div class="mb-8 lg:mb-0 text-center">
+        <h1 class="text-title-size md:text-[47px] font-bold text-white my-2">
+          {{ "hero.main-title" | translate }}
+        </h1>
+        <p class="text-[19px] text-white mb-8 opacity-90">
+          {{ "hero.title" | translate }}
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center items-center">
+          <a
+            [routerLink]="['/', currentLang | async, 'projects', '2']"
+            class="bg-alternative text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 hover:bg-opacity-90"
+          >
+            {{ "hero.view-projects" | translate }}
+          </a>
+          <a
+            [routerLink]="['/', currentLang | async, 'contact-us']"
+            class="bg-primary text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 hover:bg-opacity-90"
+          >
+            {{ "navbar.contact-us" | translate }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

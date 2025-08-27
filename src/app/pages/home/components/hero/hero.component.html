@@ -1,0 +1,65 @@
+<!-- Hero Slider -->
+<div
+  class="hero-slider-wrapper relative w-full h-screen bg-primary"
+  [class.rtl-carousel]="currentLang() === 'ar'"
+>
+  <owl-carousel-o [options]="heroSliderOptions()" class="hero-slider">
+    @for (slide of sliderContent; track slide.id) {
+    <ng-template carouselSlide>
+      <div
+        class="relative w-full h-screen flex justify-center items-center overflow-hidden"
+      >
+        <!-- Hero image -->
+        <img
+          [ngSrc]="imageUrl + slide.main_image"
+          width="1920"
+          height="1080"
+          [alt]="slide.title"
+          class="absolute inset-0 w-full h-full object-cover"
+          loading="lazy"
+          placeholder="blur"
+        />
+
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-black opacity-70"></div>
+
+        <!-- Content -->
+        <div class="container mx-auto relative z-10">
+          <div class="flex justify-center items-center">
+            <div class="mb-8 lg:mb-0">
+              <h2
+                class="text-title-size md:text-[47px] font-bold text-white my-2 text-center"
+              >
+                {{ slide.title }}
+              </h2>
+              <p
+                [innerHTML]="slide.description | safeHtml"
+                class="text-[19px] text-white mb-8 text-center opacity-90 line-height-1"
+              ></p>
+              <div class="flex flex-wrap gap-4 justify-center items-center">
+                <a
+                  [routerLink]="[
+                    '/',
+                    currentLanguage | async,
+                    'projects',
+                    slide.project_id
+                  ]"
+                  class="bg-alternative text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 hover:bg-[#827d7d91]"
+                >
+                  {{ "hero.view-projects" | translate }}
+                </a>
+                <a
+                  [routerLink]="['/', currentLanguage | async, 'contact-us']"
+                  class="bg-primary text-white font-semibold py-3 px-6 rounded-full transition-colors duration-200 hover:bg-[#344b70a8]"
+                >
+                  {{ "navbar.contact-us" | translate }}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+    }
+  </owl-carousel-o>
+</div>

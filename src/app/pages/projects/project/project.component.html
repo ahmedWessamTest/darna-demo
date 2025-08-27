@@ -1,0 +1,132 @@
+<app-banner
+  [path]="project()!.project_name"
+  [image]="project()!.banner_image"
+  [altImage]="project()!.alt_banner_image"
+></app-banner>
+
+<section>
+  @if (project()!.project_name) {
+  <app-project-area [project]="project"></app-project-area>
+  } @else {
+  <app-project-area-skeleton />
+  }
+
+  <!-- Project Gallery Slider with Lightbox -->
+  @if (project()!.site_project_images && project()!.site_project_images.length >
+  0) {
+  <div class="container mx-auto py-16">
+    <div class="text-center mb-12">
+      <h2 class="text-md md:text-title-size font-bold text-primary mt-2">
+        {{ "Project-Gallery" | translate }}
+      </h2>
+    </div>
+
+    <!-- Owl Carousel Slider -->
+    @defer (on idle) {
+    <div
+      class="project-gallery-slider"
+      [class.rtl-carousel]="currentLang() === 'ar'"
+    >
+      <owl-carousel-o [options]="projectSliderOptions()" class="project-slider">
+        @for (image of project()!.site_project_images; track image.id; let i =
+        $index) {
+        <ng-template carouselSlide>
+          <div class="slider-item">
+            <div
+              class="image-container cursor-pointer group relative overflow-hidden rounded-lg"
+              (click)="openLightbox(i)"
+              [attr.aria-label]="'Open image ' + (i + 1) + ' in lightbox'"
+              role="button"
+              tabindex="0"
+              (keydown.enter)="openLightbox(i)"
+              (keydown.space)="openLightbox(i)"
+            >
+              <img
+                [src]="imageUrl + image.main_image"
+                [alt]="this.project()!.project_name"
+                class="w-full h-[300px] object-cover transition-transform duration-500 group-hover:scale-110"
+                loading="lazy"
+                onerror="this.src='/img/property/property-img1.jpg'"
+              />
+              <!-- Overlay with zoom icon -->
+              <div
+                class="absolute inset-0 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 flex items-center justify-center"
+              >
+                <div
+                  class="opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                >
+                  <i class="fas fa-search-plus text-white text-2xl"></i>
+                </div>
+              </div>
+              <!-- Image caption overlay -->
+              <div
+                class="absolute bottom-0 left-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              >
+                <p class="text-white text-sm font-medium">
+                  {{ this.project()!.project_name }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+        }
+      </owl-carousel-o>
+    </div>
+    } @placeholder {
+
+    <div class="project-gallery-slider">
+      <div class="project-slider">
+        <!-- Skeleton loading animation -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          @for (item of [1,2,]; track item) {
+          <div class="slider-item">
+            <div
+              class="image-container relative overflow-hidden rounded-lg animate-pulse"
+            >
+              <!-- Skeleton image placeholder -->
+              <div class="w-full h-[300px] bg-gray-300 dark:bg-gray-700"></div>
+
+              <!-- Skeleton overlay elements -->
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-gray-400/20 to-transparent"
+              ></div>
+
+              <!-- Skeleton zoom icon -->
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div
+                  class="w-8 h-8 bg-gray-400 dark:bg-gray-600 rounded-full"
+                ></div>
+              </div>
+
+              <!-- Skeleton caption -->
+              <div class="absolute bottom-0 left-0 right-0 p-4">
+                <div
+                  class="h-3 bg-gray-400 dark:bg-gray-600 rounded w-3/4"
+                ></div>
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+
+        <!-- Skeleton navigation dots -->
+        <div class="flex justify-center mt-6 space-x-2">
+          @for (dot of [1,2,3,4,5]; track dot) {
+          <div
+            class="w-2 h-2 bg-gray-300 dark:bg-gray-700 rounded-full animate-pulse"
+          ></div>
+          }
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+  }
+
+  <app-project-form
+    [projectFormFirstSite]="projectFormFirstSite()"
+    [projectFormSecondSite]="projectFormSecondSite()"
+    [formFirstInputInfo]="project()!.form_first_input_info"
+    [formSecondInputInfo]="project()!.form_second_input_info"
+  ></app-project-form>
+</section>

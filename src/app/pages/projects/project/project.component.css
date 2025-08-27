@@ -1,0 +1,142 @@
+/* Project Gallery Slider Styles */
+.project-gallery-slider {
+  position: relative;
+}
+
+/* Slider item styling */
+.slider-item {
+  padding: 0 8px;
+}
+
+.image-container {
+  position: relative;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.image-container:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Owl Carousel Navigation Arrows */
+::ng-deep .project-slider .owl-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  pointer-events: none;
+}
+
+::ng-deep .project-slider .owl-nav button {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: rgba(52, 75, 112, 0.9) !important;
+  color: white !important;
+  border-radius: 50% !important;
+  border: none !important;
+  font-size: 18px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease !important;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+::ng-deep .project-slider .owl-nav button:hover {
+  background: #344b70 !important;
+  transform: scale(1.1);
+}
+
+::ng-deep .project-slider .owl-nav .owl-prev {
+  left: -25px;
+}
+
+::ng-deep .project-slider .owl-nav .owl-next {
+  right: -25px;
+}
+
+/* RTL Navigation */
+::ng-deep .rtl-carousel .owl-nav .owl-prev {
+  right: -25px;
+  left: auto;
+}
+
+::ng-deep .rtl-carousel .owl-nav .owl-next {
+  left: -25px;
+  right: auto;
+}
+
+/* Owl Carousel Dots */
+::ng-deep .project-slider .owl-dots {
+  display: flex !important;
+  justify-content: center !important;
+  margin-top: 30px !important;
+  gap: 10px;
+}
+
+::ng-deep .project-slider .owl-dots .owl-dot {
+  width: 15px !important;
+  height: 15px !important;
+  border-radius: 50% !important;
+  background: rgba(52, 75, 112, 0.3) !important;
+  transition: all 0.3s ease !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+::ng-deep .project-slider .owl-dots .owl-dot.active,
+::ng-deep .project-slider .owl-dots .owl-dot:hover {
+  background: #344b70 !important;
+  transform: scale(1.2);
+}
+
+::ng-deep .project-slider .owl-dots .owl-dot span {
+  display: none !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  ::ng-deep .project-slider .owl-nav .owl-prev,
+  ::ng-deep .project-slider .owl-nav .owl-next {
+    width: 40px;
+    height: 40px;
+    font-size: 14px !important;
+  }
+
+  ::ng-deep .project-slider .owl-nav .owl-prev {
+    left: -20px;
+  }
+
+  ::ng-deep .project-slider .owl-nav .owl-next {
+    right: -20px;
+  }
+
+  ::ng-deep .rtl-carousel .owl-nav .owl-prev {
+    right: -20px;
+    left: auto;
+  }
+
+  ::ng-deep .rtl-carousel .owl-nav .owl-next {
+    left: -20px;
+    right: auto;
+  }
+
+  .slider-item {
+    padding: 0 4px;
+  }
+}
+
+@media (max-width: 576px) {
+  ::ng-deep .project-slider .owl-nav .owl-prev,
+  ::ng-deep .project-slider .owl-nav .owl-next {
+    display: none !important;
+  }
+
+  .image-container {
+    margin: 0 8px;
+  }
+}

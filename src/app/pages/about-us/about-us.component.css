@@ -1,0 +1,3 @@
+.about-daran ::ng-deep * {
+  text-align: justify !important;
+}

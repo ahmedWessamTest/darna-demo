@@ -1,0 +1,77 @@
+<div class="team-area pt-24 pb-16 bg-color">
+  <div class="container mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-title-size font-bold mt-2 text-primary">
+        Define Your Career With Darna
+      </h2>
+    </div>
+
+    <div class="flex flex-wrap mt-12">
+      @for (career of allCarrers; track career.id) {
+      <div class="w-full lg:w-4/12 md:w-6/12 px-4 mb-8">
+        <div class="team-card bg-white shadow-lg overflow-hidden">
+          <div class="team-img relative">
+            <a
+              [routerLink]="['/', currentLang | async, 'careers', career.name]"
+            >
+              <img
+                [src]="career.image"
+                [alt]="career.name.slice(0, 10)"
+                class="w-full"
+                loading="lazy"
+              />
+            </a>
+            <ul class="team-social flex flex-col">
+              <li>
+                <a
+                  class="color-blue w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-50 transition-colors duration-200"
+                  href="#"
+                  target="_blank"
+                >
+                  <i class="fa-brands fa-facebook"></i>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="color-blue w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-50 transition-colors duration-200"
+                  href="#"
+                  target="_blank"
+                >
+                  <i class="fa-brands fa-twitter"></i>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="color-red w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-red-50 transition-colors duration-200"
+                  href="#"
+                  target="_blank"
+                >
+                  <i class="fa-brands fa-pinterest"></i>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="color-dark-red w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-red-50 transition-colors duration-200"
+                  href="#"
+                  target="_blank"
+                >
+                  <i class="fa-brands fa-youtube"></i>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="p-5">
+            <a
+              [routerLink]="['/', currentLang | async, 'careers', career.name]"
+              class="text-[22px] font-semibold mb-2 text-primary block my-3"
+            >
+              {{ career.name }}
+            </a>
+            <span class="text-alternative">{{ career.title }}</span>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<app-banner
+  [path]="'navbar.careers' | translate"
+  [image]="bannerData().main_image"
+  [altImage]="bannerData().alt_image"
+></app-banner>
+
+<app-hero-careers [jobVacancies]="careerData()" [isLoading]="isLoading()">
+</app-hero-careers>
+<!-- <app-all-carrers [allCarrers]="careerData()"> </app-all-carrers> -->

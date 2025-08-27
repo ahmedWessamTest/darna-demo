@@ -1,0 +1,100 @@
+<app-banner
+  [path]="blog().blog_title"
+  [image]="banner().main_image"
+  [altImage]="banner().alt_image"
+></app-banner>
+
+<!-- Blog Details Area -->
+@if (blog().blog_title && banner().main_image) {
+<div class="pt-24 pb-16">
+  <div class="container mx-auto">
+    <div class="grid grid-cols-12">
+      <!-- Main Content -->
+      <div class="col-span-12 px-4">
+        <div class="bg-white rounded-lg overflow-hidden">
+          <!-- Blog Article Image -->
+          <h1 class="sr-only">
+            {{ blog().blog_title }}
+          </h1>
+          <div class="relative">
+            <img
+              [src]="baseUrl + blog().main_image"
+              [alt]="blog().alt_image"
+              loading="eager"
+              class="w-full max-h-[630px]"
+            />
+          </div>
+
+          <!-- Article Content -->
+          <div class="content pb-6 pt-3">
+            <div class="prose prose-lg max-w-none">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-primary">{{ "by-Darna" | translate }}</span>
+                @if (blog().blog_date !== null) {
+                <span class="text-sm mb-3 block text-gray-600">{{
+                  blog().blog_date
+                }}</span>
+                } @else {
+                <span class="text-sm mb-3 block text-gray-600"
+                  >July 23, 2025</span
+                >
+                }
+              </div>
+
+              <div
+                [innerHTML]="blog().blog_text | insertAd | safeHtml"
+                class="blog_description text-gray-700 leading-relaxed mb-6 text-justify rich-text-content"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+    </div>
+    @if (relatedBlogs().length > 0) {
+    <h3 class="text-title-size font-bold text-center text-primary mb-4">
+      {{ "Read-also" | translate }}
+    </h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      @for (relatedBlog of relatedBlogs(); track relatedBlog.slug) {
+      <div class="blog-card bg-white rounded-lg overflow-hidden">
+        <a
+          [routerLink]="[
+            '/',
+            currentLang | async,
+            'media-center',
+            relatedBlog.id
+          ]"
+        >
+          <img
+            [src]="baseUrl + relatedBlog.main_image"
+            [alt]="relatedBlog.blog_title"
+            loading="lazy"
+            class="w-full h-[200px] object-cover"
+          />
+        </a>
+        <div class="p-6 bg-[#e6e6e6] rounded-lg">
+          <a
+            [routerLink]="[
+              '/',
+              currentLang | async,
+              'media-center',
+              relatedBlog.id
+            ]"
+            class="text-lg line-clamp-1 font-semibold text-primary transition-colors duration-200"
+          >
+            {{ relatedBlog.blog_title }}
+          </a>
+        </div>
+      </div>
+      }
+    </div>
+    } @else {
+    <app-card-skeleton [numberOfCard]="3" />
+    }
+  </div>
+</div>
+} @else {
+<app-project-area-skeleton />
+}

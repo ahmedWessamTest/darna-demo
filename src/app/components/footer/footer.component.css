@@ -1,0 +1,7 @@
+.bg-image {
+  background-image: url(/img/footer/Footer.webp);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-origin: padding-box;
+}

@@ -1,0 +1,40 @@
+<div class="py-16">
+  <div class="container mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-title-size font-bold text-primary">
+        {{ "why-to-choose-darna" | translate }}
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8 mt-12">
+      @for (item of features; track item.id) {
+      <div class="group h-full">
+        <div
+          class="flex flex-col justify-between items-center bg-[#f1f1f1] p-8 rounded-xl transition-shadow duration-300 text-center h-full"
+        >
+          <div class="flex-shrink-0 max-w-[100%]">
+            <div class="text-5xl mb-6 h-16 flex items-center justify-center">
+              <svg
+                height="100%"
+                width="100%"
+                viewBox="0 0 640 640"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path [attr.d]="icon[$index % icon.length]" fill="#838383" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-primary mb-4 min-h-[28px]">
+              {{ item.feature_title }}
+            </h3>
+            <div
+              [innerHTML]="item.feature_text | safeHtml"
+              class="text-[#464035d9] mb-6 leading-relaxed max-h-[200px] overflow-y-auto overflow-x-hidden max-w-[100%] flex-wrap"
+            ></div>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</div>

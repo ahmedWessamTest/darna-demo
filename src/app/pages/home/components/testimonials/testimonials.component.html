@@ -1,0 +1,45 @@
+@if (testimonials.length > 0) {
+<div class="testimonials-area py-16">
+  <div class="container mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-title-size font-bold text-primary">
+        {{ "testimonials.subtitle" | translate }}
+      </h2>
+    </div>
+
+    <owl-carousel-o [options]="customOptions()" class="mt-12">
+      @for (testimonial of testimonials; track testimonial.id) {
+      <ng-template carouselSlide>
+        <div
+          class="testimonials-item bg-[#f7f7f7] p-8 rounded-xl mx-4 text-white"
+        >
+          <div class="flex items-center mb-6">
+            <img
+              src="/img/testimonials/testimonials-img3.webp"
+              [alt]="'testimonial' + testimonial.name"
+              loading="lazy"
+              class="w-[80px]! rounded-full ltr:mr-4 rtl:ml-4"
+            />
+            <div class="content">
+              <h3 class="text-xl font-bold mb-1 text-primary">
+                {{ testimonial.name }}
+              </h3>
+              <span class="text-sm text-[#344b70b3]">
+                {{ testimonial.job }}
+              </span>
+            </div>
+          </div>
+          <div
+            class="leading-relaxed text-justify text-alternative relative line-clamp-3 max-h-[80px] overflow-auto"
+          >
+            <div class="pl-6 pr-6 block">
+              <div [innerHTML]="testimonial.text | safeHtml"></div>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+      }
+    </owl-carousel-o>
+  </div>
+</div>
+}

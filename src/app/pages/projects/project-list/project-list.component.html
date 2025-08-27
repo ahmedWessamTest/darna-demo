@@ -1,0 +1,17 @@
+<app-banner
+  [path]="'navbar.projects' | translate"
+  [image]="bannerData()!.main_image"
+  [altImage]="bannerData()!.alt_image"
+></app-banner>
+
+<!-- Property Area Widget -->
+<div class="pt-24 pb-16">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h1 class="text-md md:text-title-size font-bold text-primary mt-2">
+        {{ "projects.lets-see-all-of-our-resources-at-a-glance" | translate }}
+      </h1>
+    </div>
+    <app-project-card [projectList]="projectList()"></app-project-card>
+  </div>
+</div>
